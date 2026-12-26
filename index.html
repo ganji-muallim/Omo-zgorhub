@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmūzgorHub — Ҳар дарс - қадаме ба сӯи дониш</title>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --primary: #0f4c5c;
+      --primary-2: #1b6b7d;
+      --accent: #d97706;
+      --ok: #15803d;
+      --warn: #b45309;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.5; padding-bottom: 56px; }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 6px 18px rgba(15, 76, 92, 0.16);
+    }
+
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+    .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.3px; }
+    .slogan { font-size: 0.9rem; opacity: 0.92; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-soft { background: #eef2f6; color: var(--ink); }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+
+    .toolbar {
+      margin-top: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+    .search-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+    .search-input, .select-box, input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #f8fafc;
+      color: var(--ink);
+    }
+    textarea { min-height: 82px; resize: vertical; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .chip {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .meta-strip {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .sync-ok { color: var(--ok); font-weight: 700; }
+    .sync-warn { color: var(--warn); font-weight: 700; }
+
+    .grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cat { font-size: 0.76rem; font-weight: 800; color: var(--primary); text-transform: uppercase; }
+    .tag { font-size: 0.76rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .tag-free { background: #dcfce7; color: var(--ok); }
+    .tag-paid { background: #fef3c7; color: var(--warn); }
+
+    .card h3 { font-size: 1.06rem; margin: 8px 0 6px; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+    .sample-box {
+      margin-top: 10px;
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #334155;
+    }
+
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .price { font-weight: 800; font-size: 0.98rem; }
+
+    .auth-box, .admin-panel {
+      display: none;
+      margin-top: 26px;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .auth-box.open, .admin-panel.open { display: block; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 14px; }
+    .full { grid-column: 1 / -1; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 580px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+    }
+    .modal pre {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      padding: 12px;
+      border-radius: 12px;
+      white-space: pre-wrap;
+      font-size: 0.88rem;
+      max-height: 280px;
+      overflow: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 90;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      margin-top: 28px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap head-row">
+      <div>
+        <div class="brand">OmūzgorHub</div>
+        <div class="slogan">Ҳар дарс - қадаме ба сӯи дониш</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-ghost" id="openLoginBtn" type="button">Вуруди админ</button>
+        <button class="btn btn-accent" id="logoutBtn" type="button" style="display:none;">Баромад</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="toolbar">
+      <div class="search-row">
+        <input class="search-input" id="searchInput" type="search" placeholder="Ҷустуҷӯ: мавзӯъ, синф, тест, нақша-конспект..." />
+        <select class="select-box" id="accessFilter" style="width:auto; min-width:165px;">
+          <option value="all">Ҳамаи маводҳо</option>
+          <option value="free">Танҳо ройгон (Word)</option>
+          <option value="paid">Пулакӣ (Намуна)</option>
+        </select>
+      </div>
+      <div class="chips" id="categoryChips"></div>
+    </section>
+
+    <div class="meta-strip">
+      <div>
+        <span id="resultCount">Намоиши маводҳо...</span> ·
+        <span id="syncStatus" class="sync-warn">● Санҷиши база...</span>
+      </div>
+      <span>Админ: <strong>Humoyun</strong> · <strong>+998777771193</strong> · <strong>@Humoyun_16b</strong></span>
+    </div>
+
+    <section class="grid" id="catalogGrid"></section>
+
+    <section class="auth-box" id="authBox">
+      <h2>Воридшавии админ (Firebase Auth)</h2>
+      <p style="font-size:0.88rem; color:var(--muted); margin-top:4px;">
+        Почтаи электронӣ ва пароли ҳисоби админи худро, ки дар Firebase Authentication сохтаед, ворид кунед.
+      </p>
+      <form id="loginForm" class="form-grid">
+        <input type="email" id="adminEmail" placeholder="Email-и админ" required />
+        <input type="password" id="adminPassword" placeholder="Парол" required />
+        <div class="full" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" type="submit">Ворид шудан</button>
+          <button class="btn btn-soft" type="button" id="cancelLoginBtn">Пӯшидан</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="admin-panel" id="adminPanel">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <h2 id="formTitle">Панели админ — Humoyun</h2>
+          <p id="adminSessionLabel" style="font-size:0.88rem; color:var(--ok); font-weight:700;"></p>
+        </div>
+      </div>
+
+      <form id="materialForm" class="form-grid">
+        <input type="hidden" id="editId" />
+        <input type="text" id="titleField" placeholder="Номи мавод (мас. Тести адабиёт синфи 10)" required />
+        <select id="categoryField">
+          <option value="Нақша-конспект">Нақша-конспект</option>
+          <option value="Тестҳо">Тестҳо</option>
+          <option value="Презентатсия">Презентатсия</option>
+          <option value="Дарси кушод">Дарси кушод</option>
+          <option value="Тарбия">Тарбия</option>
+        </select>
+        <select id="accessField">
+          <option value="free">Ройгон (скачат бо Word)</option>
+          <option value="paid">Пулакӣ (танҳо намуна)</option>
+        </select>
+        <input type="number" id="priceField" placeholder="Нарх (0 барои ройгон)" min="0" value="0" required />
+        <input type="text" id="descField" placeholder="Тавсифи кӯтоҳ барои миҷоз" class="full" required />
+        <textarea id="contentField" placeholder="Матни пурраи Word (барои ройгон) ё матни намуна (барои пулакӣ)..." class="full" required></textarea>
+        <div class="full" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" type="submit" id="saveBtn">Сабт ва паҳн кардан</button>
+          <button class="btn btn-soft" type="button" id="cancelEditBtn" style="display:none;">Бекор кардани таҳрир</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Маълумоти админ:</strong> Humoyun · Тел: <strong>+998777771193</strong> · Telegram: <strong>@Humoyun_16b</strong>
+      </div>
+      <div style="color:var(--muted);">Ҳифз: Firebase Auth</div>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <h3 id="modalTitle">Пешнамоиши мавод</h3>
+        <button class="btn btn-soft" id="closeModalBtn" type="button">✕</button>
+      </div>
+      <pre id="modalBody"></pre>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;" id="modalActions">
+        <button class="btn btn-soft" id="modalCopyTextBtn" type="button" style="display:none;">Нусхаи матн</button>
+        <button class="btn btn-ok" id="modalDownloadBtn" type="button" style="display:none;">Скачат Word</button>
+        <button class="btn btn-soft" id="modalCopyOrderBtn" type="button" style="display:none;">Нусхаи фармоиш</button>
+        <a class="btn btn-accent" id="modalTgBtn" href="https://t.me/Humoyun_16b" target="_blank" rel="noopener" style="display:none;">Фармоиш дар Telegram</a>
+        <a class="btn btn-primary" id="modalTelBtn" href="tel:+998777771193" style="display:none;">Занг: +998777771193</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Нусхабардорӣ шуд</div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "ganji-muallim",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const STORAGE_KEY = "omuzgorhub_public_cache_v1";
+    const CATEGORIES = ["Ҳама", "Нақша-конспект", "Тестҳо", "Презентатсия", "Дарси кушод", "Тарбия"];
+
+    const initialMaterials = [
+      {
+        id: "m-1",
+        title: "Нақша-конспект: Меъёри сарфию наҳвии забон (синфи 11)",
+        category: "Нақша-конспект",
+        access: "free",
+        price: 0,
+        desc: "Нақшаи тайёр бо мақсад, фаҳмондадиҳӣ ва вазифаи хонагӣ дар шакли Word.",
+        content: "Мавзӯъ: Меъёри сарфию наҳвии забон ва ҳусни баён\nСинф: 11\nМақсад: Фаҳмидани дурустнависӣ ва сохтори ҷумла дар нутқи адабӣ."
+      },
+      {
+        id: "m-2",
+        title: "Тестҳо: Адабиёти тоҷик (25 савол бо калид)",
+        category: "Тестҳо",
+        access: "free",
+        price: 0,
+        desc: "Маҷмӯи тестҳои санҷишӣ барои омодагии хонандагон — барои скачат дастрас аст.",
+        content: "1. Муаллифи «Ёддоштҳо» кист?\nA) С. Айнӣ  B) А. Лоҳутӣ  C) Ҷ. Икромӣ\nҶавоби дуруст: A."
+      },
+      {
+        id: "m-3",
+        title: "Дарси кушод: Оила – сутуни бахт (Маҷмӯи пурра)",
+        category: "Дарси кушод",
+        access: "paid",
+        price: 30000,
+        desc: "Сенарияи мукаммал ва слайдҳо. Дар илова танҳо намунаи аввал нишон дода мешавад.",
+        content: "НАМУНА: Бахши 1 — Муқаддимаи дарси кушод дар мавзӯи «Оила – сутуни бахт»."
+      }
+    ];
+
+    let materials = loadCache();
+    let activeCategory = "Ҳама";
+    let currentUser = null;
+    let activeModalItem = null;
+    let auth = null;
+    let db = null;
+    let cloudReady = false;
+    let toastTimer = null;
+
+    const syncStatusEl = document.getElementById("syncStatus");
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function buildOrderMessage(item) {
+      const priceText = Number(item.price || 0).toLocaleString();
+      return [
+        "Салом Humoyun! Мехоҳам маводи пулакии OmūzgorHub-ро фармоиш диҳам:",
+        `• Номи мавод: ${item.title}`,
+        `• Бахш: ${item.category}`,
+        `• Нарх: ${priceText}`,
+        "Тамос бо админ: @Humoyun_16b | +998777771193"
+      ].join("\n");
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {}
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch {}
+      ta.remove();
+      return ok;
+    }
+
+    function hasConfig() {
+      return Boolean(firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY");
+    }
+
+    function loadCache() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...initialMaterials];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...initialMaterials];
+      } catch {
+        return [...initialMaterials];
+      }
+    }
+
+    function saveCache() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(materials));
+      } catch {}
+    }
+
+    function esc(v) {
+      return String(v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function downloadWord(item) {
+      const htmlDoc = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office'
+              xmlns:w='urn:schemas-microsoft-com:office:word'
+              xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>${esc(item.title)}</title></head>
+        <body style="font-family: 'Times New Roman', serif; line-height: 1.6;">
+          <h2>${esc(item.title)}</h2>
+          <p><strong>Категория:</strong> ${esc(item.category)} | <strong>Манбаъ:</strong> OmūzgorHub</p>
+          <hr/>
+          <pre style="font-family: inherit; white-space: pre-wrap;">${esc(item.content)}</pre>
+          <hr/>
+          <p style="font-size: 12px; color: #555;">Админ: Humoyun · +998777771193 · @Humoyun_16b</p>
+        </body></html>`;
+      const blob = new Blob(["\ufeff", htmlDoc], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = (item.title.replace(/[^\w\u0400-\u04FF\s-]/g, "").trim() || "material") + ".doc";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function openPreview(item) {
+      activeModalItem = item;
+      const isFree = item.access === "free";
+
+      document.getElementById("modalTitle").textContent =
+        isFree ? `Пешнамоиш: ${item.title}` : `Намуна: ${item.title}`;
+      document.getElementById("modalBody").textContent =
+        isFree
+          ? (item.content || "")
+          : `${item.content || ""}\n\nНарх: ${Number(item.price || 0).toLocaleString()} (барои нусхаи пурра тамос гиред)`;
+
+      document.getElementById("modalCopyTextBtn").style.display = isFree ? "inline-flex" : "none";
+      document.getElementById("modalDownloadBtn").style.display = isFree ? "inline-flex" : "none";
+      document.getElementById("modalCopyOrderBtn").style.display = isFree ? "none" : "inline-flex";
+      document.getElementById("modalTgBtn").style.display = isFree ? "none" : "inline-flex";
+      document.getElementById("modalTelBtn").style.display = isFree ? "none" : "inline-flex";
+
+      document.getElementById("previewModal").classList.add("open");
+    }
+
+    function renderChips() {
+      const box = document.getElementById("categoryChips");
+      box.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderChips();
+          renderGrid();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const access = document.getElementById("accessFilter").value;
+      const isAdmin = Boolean(currentUser);
+
+      const filtered = materials.filter((m) => {
+        const matchCat = activeCategory === "Ҳама" || m.category === activeCategory;
+        const matchAccess = access === "all" || m.access === access;
+        const matchQ = !q ||
+          (m.title || "").toLowerCase().includes(q) ||
+          (m.desc || "").toLowerCase().includes(q) ||
+          (m.category || "").toLowerCase().includes(q);
+        return matchCat && matchAccess && matchQ;
+      });
+
+      document.getElementById("resultCount").textContent = `Ёфт шуд: ${filtered.length} мавод`;
+      const grid = document.getElementById("catalogGrid");
+      grid.innerHTML = "";
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card"><p>Маводе бо ин дархост ёфт нашуд.</p></div>`;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const isFree = item.access === "free";
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="cat">${esc(item.category)}</span>
+              <span class="tag ${isFree ? "tag-free" : "tag-paid"}">${isFree ? "Ройгон · Word" : "Пулакӣ · Намуна"}</span>
+            </div>
+            <h3>${esc(item.title)}</h3>
+            <p>${esc(item.desc)}</p>
+            ${!isFree ? `<div class="sample-box"><strong>Намуна:</strong> ${esc((item.content || "").slice(0, 115))}...</div>` : ""}
+          </div>
+          <div class="card-foot">
+            <span class="price">${isFree ? "0 (Ройгон)" : Number(item.price || 0).toLocaleString()}</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${isFree
+                ? `
+                  <button class="btn btn-soft" type="button" data-preview="${item.id}">Пешнамоиш</button>
+                  <button class="btn btn-ok" type="button" data-dl="${item.id}">Скачат Word</button>
+                `
+                : `
+                  <button class="btn btn-accent" type="button" data-sample="${item.id}">Намуна</button>
+                  <button class="btn btn-soft" type="button" data-copy="${item.id}">Нусхаи фармоиш</button>
+                `
+              }
+              ${isAdmin ? `
+                <button class="btn btn-soft" type="button" data-edit="${item.id}">Иваз</button>
+                <button class="btn btn-danger" type="button" data-del="${item.id}">Нест</button>
+              ` : ""}
+            </div>
+          </div>
+        `;
+
+        const previewBtn = card.querySelector("[data-preview]");
+        if (previewBtn) previewBtn.addEventListener("click", () => openPreview(item));
+
+        const dlBtn = card.querySelector("[data-dl]");
+        if (dlBtn) dlBtn.addEventListener("click", () => downloadWord(item));
+
+        const sampleBtn = card.querySelector("[data-sample]");
+        if (sampleBtn) sampleBtn.addEventListener("click", () => openPreview(item));
+
+        const copyBtn = card.querySelector("[data-copy]");
+        if (copyBtn) copyBtn.addEventListener("click", async () => {
+          const ok = await copyText(buildOrderMessage(item));
+          showToast(ok ? "Паёми фармоиш нусха шуд" : "Нусхабардорӣ нашуд");
+        });
+
+        const editBtn = card.querySelector("[data-edit]");
+        if (editBtn) editBtn.addEventListener("click", () => startEdit(item));
+
+        const delBtn = card.querySelector("[data-del]");
+        if (delBtn) delBtn.addEventListener("click", async () => {
+          if (!currentUser || !cloudReady || !db) return;
+          if (!confirm("Ин мавод аз база нест карда шавад?")) return;
+          try {
+            await deleteDoc(doc(db, "materials", item.id));
+          } catch (err) {
+            alert("Хатои несткунӣ (ҳуқуқи админро санҷед): " + err.message);
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function startEdit(item) {
+      document.getElementById("editId").value = item.id;
+      document.getElementById("titleField").value = item.title || "";
+      document.getElementById("categoryField").value = item.category || "Нақша-конспект";
+      document.getElementById("accessField").value = item.access || "free";
+      document.getElementById("priceField").value = item.price || 0;
+      document.getElementById("descField").value = item.desc || "";
+      document.getElementById("contentField").value = item.content || "";
+      document.getElementById("formTitle").textContent = "Таҳрири мавод — Humoyun";
+      document.getElementById("cancelEditBtn").style.display = "inline-flex";
+      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetForm() {
+      document.getElementById("materialForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("formTitle").textContent = "Панели админ — Humoyun";
+      document.getElementById("cancelEditBtn").style.display = "none";
+    }
+
+    function updateAuthUI() {
+      const openLoginBtn = document.getElementById("openLoginBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const authBox = document.getElementById("authBox");
+      const adminPanel = document.getElementById("adminPanel");
+      const sessionLabel = document.getElementById("adminSessionLabel");
+
+      if (currentUser) {
+        openLoginBtn.style.display = "none";
+        logoutBtn.style.display = "inline-flex";
+        authBox.classList.remove("open");
+        adminPanel.classList.add("open");
+        sessionLabel.textContent = `Воридшуда: ${currentUser.email}`;
+      } else {
+        openLoginBtn.style.display = "inline-flex";
+        logoutBtn.style.display = "none";
+        adminPanel.classList.remove("open");
+        resetForm();
+      }
+      renderGrid();
+    }
+
+    function initFirebase() {
+      if (!hasConfig()) {
+        syncStatusEl.className = "sync-warn";
+        syncStatusEl.textContent = "● Калидҳои Firebase-ро ворид кунед";
+        return;
+      }
+
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+
+      onAuthStateChanged(auth, (user) => {
+        currentUser = user || null;
+        updateAuthUI();
+      });
+
+      onSnapshot(collection(db, "materials"), (snapshot) => {
+        cloudReady = true;
+        syncStatusEl.className = "sync-ok";
+        syncStatusEl.textContent = "● Базаи умумӣ пайваст аст";
+        if (!snapshot.empty) {
+          materials = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveCache();
+        }
+        renderGrid();
+      }, (err) => {
+        console.error(err);
+        cloudReady = false;
+        syncStatusEl.className = "sync-warn";
+        syncStatusEl.textContent = "● Хатои хондани база";
+      });
+    }
+
+    document.getElementById("openLoginBtn").addEventListener("click", () => {
+      document.getElementById("authBox").classList.toggle("open");
+    });
+
+    document.getElementById("cancelLoginBtn").addEventListener("click", () => {
+      document.getElementById("authBox").classList.remove("open");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth) {
+        alert("Firebase Auth фаъол нест; firebaseConfig-ро санҷед.");
+        return;
+      }
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        e.target.reset();
+      } catch (err) {
+        alert("Воридшавӣ рад шуд: " + err.message);
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      if (!auth) return;
+      await signOut(auth);
+    });
+
+    document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
+
+    document.getElementById("materialForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser || !cloudReady || !db) {
+        alert("Танҳо админи воридшуда метавонад мавод сабт кунад.");
+        return;
+      }
+
+      const editId = document.getElementById("editId").value;
+      const access = document.getElementById("accessField").value;
+      const price = access === "free" ? 0 : (Number(document.getElementById("priceField").value) || 0);
+
+      const record = {
+        title: document.getElementById("titleField").value.trim(),
+        category: document.getElementById("categoryField").value,
+        access,
+        price,
+        desc: document.getElementById("descField").value.trim(),
+        content: document.getElementById("contentField").value.trim()
+      };
+
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "materials", editId), {
+            ...record,
+            updatedBy: currentUser.uid,
+            updatedAt: serverTimestamp()
+          });
+        } else {
+          await addDoc(collection(db, "materials"), {
+            ...record,
+            createdBy: currentUser.uid,
+            createdAt: serverTimestamp()
+          });
+        }
+        resetForm();
+      } catch (err) {
+        alert("Хатои сабт дар Firestore: " + err.message);
+      }
+    });
+
+    document.getElementById("modalCopyTextBtn").addEventListener("click", async () => {
+      if (!activeModalItem || activeModalItem.access !== "free") return;
+      const ok = await copyText(activeModalItem.content || "");
+      showToast(ok ? "Матни мавод нусха шуд" : "Нусхабардорӣ нашуд");
+    });
+
+    document.getElementById("modalDownloadBtn").addEventListener("click", () => {
+      if (activeModalItem && activeModalItem.access === "free") {
+        downloadWord(activeModalItem);
+        showToast("Файли Word боргирӣ шуд");
+      }
+    });
+
+    document.getElementById("modalCopyOrderBtn").addEventListener("click", async () => {
+      if (!activeModalItem) return;
+      const ok = await copyText(buildOrderMessage(activeModalItem));
+      showToast(ok ? "Паёми фармоиш нусха шуд" : "Нусхабардорӣ нашуд");
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderGrid);
+    document.getElementById("accessFilter").addEventListener("change", renderGrid);
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("previewModal").classList.remove("open");
+    });
+    document.getElementById("previewModal").addEventListener("click", (e) => {
+      if (e.target.id === "previewModal") e.currentTarget.classList.remove("open");
+    });
+
+    renderChips();
+    renderGrid();
+    initFirebase();
+  </script>
+</body>
+</html>
